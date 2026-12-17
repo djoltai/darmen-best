@@ -28,6 +28,7 @@
   --teal-hover:   #0A565F;
   --teal-active:  #053238;
   --coral:        #C75B4F;   /* loss, risk, negative numbers — only */
+  --coral-text:   #A8473C;   /* coral as a text colour: ≥ 4.5:1 on --bg and --bg-elev */
   --gold:         #C9A443;   /* once-only finale */
 
   /* ---------- Type families ---------- */
@@ -182,7 +183,7 @@ a:hover {
 
 /* Inline number accents */
 .pos { color: var(--teal);  font-weight: var(--w-medium); font-variant-numeric: tabular-nums; }
-.neg { color: var(--coral); font-weight: var(--w-medium); font-variant-numeric: tabular-nums; }
+.neg { color: var(--coral-text); font-weight: var(--w-medium); font-variant-numeric: tabular-nums; }
 
 /* Pull-quote — used at most once per page */
 .pull {

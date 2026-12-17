@@ -99,7 +99,7 @@
   font-variant-numeric: tabular-nums;
 }
 .mh-mono.is-teal  { color: var(--teal); }
-.mh-mono.is-coral { color: var(--coral); }
+.mh-mono.is-coral { color: var(--coral-text); }
 .mh-mono.is-faint { color: var(--ink-faint); }
 
 .mh-hint {
@@ -168,7 +168,7 @@
   transition: transform 650ms var(--ease), color 300ms, opacity 300ms;
 }
 .mh-chip.is-teal  { color: var(--teal); }
-.mh-chip.is-coral { color: var(--coral); }
+.mh-chip.is-coral { color: var(--coral-text); }
 .mh-chip.is-faint { color: var(--ink-faint); }
 
 .mh-box {
@@ -193,7 +193,7 @@
 
 .mh-box-label { font-size: 13px; color: var(--ink-muted); margin-top: 8px; }
 .mh-box.is-money .mh-box-label { color: var(--teal); }
-.mh-box.is-empty .mh-box-label { color: var(--coral); }
+.mh-box.is-empty .mh-box-label { color: var(--coral-text); }
 
 .mh-box-tag {
   font-size: 11px;
@@ -202,7 +202,7 @@
   line-height: 1.2;
 }
 .mh-box-tag.is-teal  { color: var(--teal); }
-.mh-box-tag.is-coral { color: var(--coral); }
+.mh-box-tag.is-coral { color: var(--coral-text); }
 .mh-box-tag.is-faint { color: var(--ink-faint); }
 
 .mh-status {
@@ -212,7 +212,7 @@
   min-height: 1.6em;
 }
 .mh-status .is-win  { color: var(--teal);  font-weight: 500; }
-.mh-status .is-lose { color: var(--coral); font-weight: 500; }
+.mh-status .is-lose { color: var(--coral-text); font-weight: 500; }
 
 .mh-actions {
   display: flex;
@@ -432,7 +432,7 @@
 .mh-num-coral {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
-  color: var(--coral);
+  color: var(--coral-text);
 }
 .mh-num-teal {
   font-family: var(--font-mono);

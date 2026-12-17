@@ -22,6 +22,7 @@
   /* design-system: one-off — lab coral предшествует токену, миграция
      заявлена косметической; смена сигнального цвета это редизайн. */
   --v3-coral: #d97062;
+  --v3-coral-text: var(--coral-text);
   --v3-coral-soft: rgba(217, 112, 98, 0.10);
 
   --v3-gold: var(--gold);
@@ -216,7 +217,7 @@
 }
 
 .frm-vol-drag-page .ev-formula .lbl--win  { color: rgba(7, 67, 75, 0.75); }
-.frm-vol-drag-page .ev-formula .lbl--lose { color: rgba(217, 112, 98, 0.85); }
+.frm-vol-drag-page .ev-formula .lbl--lose { color: var(--v3-coral-text); }
 
 .frm-vol-drag-page .ev-formula .op,
 .frm-vol-drag-page .ev-formula .num-half {
@@ -225,7 +226,7 @@
 .frm-vol-drag-page .ev-formula .num-half { color: var(--v3-text-primary); }
 
 .frm-vol-drag-page .ev-formula .num-win  { color: var(--v3-teal); }
-.frm-vol-drag-page .ev-formula .num-lose { color: var(--v3-coral); }
+.frm-vol-drag-page .ev-formula .num-lose { color: var(--v3-coral-text); }
 .frm-vol-drag-page .ev-formula .num-total { color: var(--v3-text-primary); }
 
 .frm-vol-drag-page .ev-formula .col-empty { visibility: hidden; }
@@ -277,7 +278,7 @@
   margin-left: 6px;
 }
 .frm-vol-drag-page .metric-row .final-cap.is-win  { color: var(--v3-teal); }
-.frm-vol-drag-page .metric-row .final-cap.is-lose { color: var(--v3-coral); }
+.frm-vol-drag-page .metric-row .final-cap.is-lose { color: var(--v3-coral-text); }
 
 .frm-vol-drag-page .charts-grid--all-in {
   display: grid;
@@ -403,7 +404,7 @@
 .frm-vol-drag-page .coin-circle.is-tails {
   background: var(--v3-coral-soft);
   border-color: var(--v3-coral);
-  color: var(--v3-coral);
+  color: var(--v3-coral-text);
 }
 
 .frm-vol-drag-page .coin-sub {
@@ -414,7 +415,7 @@
   transition: color 80ms;
 }
 .frm-vol-drag-page .coin-sub.is-heads { color: var(--v3-teal); }
-.frm-vol-drag-page .coin-sub.is-tails { color: var(--v3-coral); }
+.frm-vol-drag-page .coin-sub.is-tails { color: var(--v3-coral-text); }
 
 /* ============================================================
    7. Screen 3 — slider + presets + metrics
