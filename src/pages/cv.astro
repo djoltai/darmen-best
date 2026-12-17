@@ -9,6 +9,8 @@ import '@fontsource/eb-garamond/600.css';
 import '../styles/global.css';
 import Wordmark from '../components/Wordmark.astro';
 import SectionHead from '../components/SectionHead.astro';
+
+const year = new Date().getFullYear();
 ---
 
 <html lang="ru">
@@ -86,7 +88,7 @@ import SectionHead from '../components/SectionHead.astro';
           <div class="kicker">2026<br />сооснователь</div>
           <div class="content">
             <div class="title">Qazyna AI</div>
-            <div class="body">AI-first платформа бухгалтерского и финансового учёта для госсектора. Альтернатива 1С и Парусу.</div>
+            <div class="body">Казахстанская платформа бухгалтерского и финансового учёта для госучреждений: свой код, данные и инфраструктура в РК.</div>
             <div class="meta">прототип · пилот в госсекторе с начала 2027</div>
           </div>
         </div>
@@ -223,7 +225,7 @@ import SectionHead from '../components/SectionHead.astro';
           <a href="https://www.linkedin.com/in/darmen-joltai/">LinkedIn&nbsp;↗</a>
           <a href="/">darmen.best</a>
         </div>
-        <div class="footer-copy">© 2026 Дармен Жолтай</div>
+        <div class="footer-copy">© {year} Дармен Жолтай</div>
       </footer>
     </article>
 

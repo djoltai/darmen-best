@@ -12,6 +12,9 @@ import LabCard from '../components/LabCard.astro';
 import LabPreviewVolDrag from '../components/LabPreviewVolDrag.astro';
 import LabPreviewMontyHall from '../components/LabPreviewMontyHall.astro';
 import HomeRow from '../components/HomeRow.astro';
+import SectionHead from '../components/SectionHead.astro';
+
+const year = new Date().getFullYear();
 ---
 
 <html lang="ru">
@@ -56,13 +59,14 @@ import HomeRow from '../components/HomeRow.astro';
       </header>
 
       <h1>
-        Строю цифровые системы<br />
-        для государства,<br />
+        Строю цифровые системы<br class="h1-br" />
+        для государства,<br class="h1-br" />
         промышленности и школ Казахстана.
       </h1>
 
       <p class="subtitle">
-        10+ продуктов за карьеру. Три компании сейчас. Команды до 70 человек
+        В регулируемых средах, где решение должно дойти до пользователя,
+        а не до презентации. 10+ продуктов за карьеру. Три компании сейчас. Команды до 70 человек
         на пике. База в Астане.
       </p>
 
@@ -108,22 +112,47 @@ import HomeRow from '../components/HomeRow.astro';
           <HomeRow
             kicker="2026 → "
             title="Qazyna AI"
-            body="Суверенная AI-first платформа учёта для госсектора. Альтернатива 1С и Парусу."
-            meta="пилот в 2027"
+            body="Казахстанская платформа бухгалтерского и финансового учёта для госучреждений: свой код, данные и инфраструктура в РК."
+            meta="пилот в госсекторе с начала 2027"
           />
           <HomeRow
             kicker="2026 → "
             title="QVision"
-            body="Образовательная экосистема: eOqulyq на E-Ink, школьный дизайн-код «Адал Азамат». Утверждён на уровне АП и МОН."
-            meta="~100 школ"
+            body="Образовательная экосистема: eOqulyq на E-Ink и школьный дизайн-код программы «Адал Азамат»."
+            meta="~100 школ · дизайн-код утверждён АП и Министерством просвещения"
           />
         </div>
+      </section>
+
+      <section class="asks-section">
+        <SectionHead title="с чем ко мне приходить" />
+        <div class="rows">
+          <HomeRow
+            kicker="промышленность"
+            title="Экологический учёт предприятия"
+            body="Отчётность и первичные данные для объектов I и II категорий — в emissions.kz."
+            href="https://emissions.kz"
+          />
+          <HomeRow
+            kicker="партнёрство"
+            title="Совместный продукт, advisory, совет директоров"
+            body="Открыт к одному-двум advisory-мандатам в год. Работаю за результат, не за человеко-часы."
+          />
+          <HomeRow
+            kicker="выступления"
+            title="Доклады и панели"
+            body="GovTech, корпоративные данные и AI, EdTech."
+          />
+        </div>
+        <p class="asks-contact">
+          Написать: <a href="mailto:darmen.joltai@gmail.com">darmen.joltai@gmail.com</a>
+        </p>
       </section>
 
       <footer class="page-footer">
         <div class="footer-links">
           <a href="https://www.linkedin.com/in/darmen-joltai/">LinkedIn&nbsp;↗</a>
-          <span class="copy">© 2026</span>
+          <span class="copy">© {year}</span>
         </div>
         <p class="ps">
           P.S. Ануар и Аяна уже забрали свои .best, а .bestest не существует.
@@ -200,6 +229,18 @@ import HomeRow from '../components/HomeRow.astro';
         border-top: 0.5px solid var(--ink-line);
       }
 
+      .asks-section {
+        margin-top: 96px;
+      }
+      .asks-section :global(.section-head) {
+        margin-top: 0;
+        margin-bottom: 24px;
+      }
+      .asks-contact {
+        margin-top: 24px;
+        font-size: 15px;
+      }
+
       .page-footer {
         margin-top: 96px;
         padding-top: 24px;
@@ -229,6 +270,10 @@ import HomeRow from '../components/HomeRow.astro';
         margin: 0;
       }
 
+      @media (max-width: 767px) {
+        h1 { text-wrap: balance; }
+        h1 .h1-br { display: none; }
+      }
       @media (min-width: 768px) {
         article { padding: 64px 64px 80px; }
       }
