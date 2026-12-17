@@ -215,7 +215,7 @@
   font-weight: 400;
 }
 
-.frm-vol-drag-page .ev-formula .lbl--win  { color: rgba(7, 67, 75, 0.7); }
+.frm-vol-drag-page .ev-formula .lbl--win  { color: rgba(7, 67, 75, 0.75); }
 .frm-vol-drag-page .ev-formula .lbl--lose { color: rgba(217, 112, 98, 0.85); }
 
 .frm-vol-drag-page .ev-formula .op,

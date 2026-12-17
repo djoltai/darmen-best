@@ -18,8 +18,8 @@
 
   /* ---------- Ink ---------- */
   --ink:          #1A1A1A;
-  --ink-muted:    rgba(26, 26, 26, 0.58);
-  --ink-faint:    rgba(26, 26, 26, 0.38);
+  --ink-muted:    rgba(26, 26, 26, 0.66);
+  --ink-faint:    rgba(26, 26, 26, 0.62);
   --ink-line:     rgba(26, 26, 26, 0.16);
   --ink-whisper:  rgba(26, 26, 26, 0.06);
 
