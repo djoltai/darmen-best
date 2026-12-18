@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import * as config from './config.mjs';
 import { LANDMARKS, voxelize } from './landmarks.mjs';
 
-export const MAT = { ground: 0, road: 1, water: 2, green: 3, building: 4, landmark: 5, pavement: 6 };
+export const MAT = { ground: 0, road: 1, water: 2, green: 3, building: 4, landmark: 5, pavement: 6, landmarkLight: 7 };
 export const FLOOR_M = 3;
 export const DEFAULT_M = 6;
 export const GBA_TRUST_M = 30; // выше набор занижает высотки вдвое и сильнее
@@ -290,7 +290,7 @@ export function build(elements, gba, overrides, cfg, landmarks = []) {
     const js = cells.map((c) => Math.floor(c / cols));
     const ci = (Math.min(...is) + Math.max(...is) + 1) / 2;
     const cj = (Math.min(...js) + Math.max(...js) + 1) / 2;
-    for (const span of voxelize(lm, ci, cj, cfg.VOXEL_M, cols, rows)) spans.push([...span, MAT.landmark]);
+    spans.push(...voxelize(lm, ci, cj, cfg.VOXEL_M, cols, rows));
     report.rules.shape = (report.rules.shape ?? 0) + 1;
     report.buildings++;
   }

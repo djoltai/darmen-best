@@ -175,7 +175,7 @@ test('сфера над землёй симметрична и даёт свес
   const spans = shape(sphere(0, 0, 30, 10), 10, 40);
   assert.ok(spans.every((s) => s[2] > 0));
   const key = new Set(spans.map((s) => s.join()));
-  for (const [i, j, z0, z1] of spans) assert.ok(key.has([39 - i, 39 - j, z0, z1].join()));
+  for (const [i, j, z0, z1, m] of spans) assert.ok(key.has([39 - i, 39 - j, z0, z1, m].join()));
   assert.ok(Math.abs(volume(spans) * 8 - (4 / 3) * Math.PI * 1000) / ((4 / 3) * Math.PI * 1000) < 0.08);
 });
 
@@ -198,5 +198,6 @@ test('форма ориентира заменяет призму и держи�
   const top = Math.max(...spans.map((s) => s[3]));
   assert.ok(Math.abs(top * 2 - lm.height) <= 2);
   assert.ok(spans.some((s) => s[2] > 0));
-  assert.ok(spans.every((s) => s[4] === MAT.landmark));
+  assert.ok(spans.every((s) => s[4] === MAT.landmark || s[4] === MAT.landmarkLight));
+  assert.ok(spans.some((s) => s[4] === MAT.landmarkLight));
 });

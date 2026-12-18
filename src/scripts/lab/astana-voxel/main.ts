@@ -7,7 +7,7 @@ import { buildMesh, buildSpans, buildViaduct, type Mesh as MeshData, type Rgb } 
 
 const DATA = '/data/astana-voxel/';
 // Порядок материалов — как в tools/astana-voxel/build.mjs.
-const GROUND = 0, ROAD = 1, WATER = 2, GREEN = 3, LANDMARK = 5, PAVEMENT = 6;
+const GROUND = 0, ROAD = 1, WATER = 2, GREEN = 3, LANDMARK = 5, PAVEMENT = 6, LANDMARK_LIGHT = 7;
 
 const css = getComputedStyle(document.documentElement);
 const token = (name: string) => new Color(css.getPropertyValue(name).trim());
@@ -26,6 +26,7 @@ const flat: Record<number, Rgb> = {
   [WATER]: mix(bg, teal, 0.5),
   [GREEN]: mix(bg, teal, 0.26),
   [LANDMARK]: mix(bg, teal, 0.92),
+  [LANDMARK_LIGHT]: mix(bg, teal, 0.58),
 };
 // Чем выше здание, тем темнее: силуэт высоток читается без теней.
 const building = (height: number): Rgb => mix(bg, ink, 0.4 * Math.min(1, height / 160));

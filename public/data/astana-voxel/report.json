@@ -160,6 +160,7 @@
     "green": 324791,
     "building": 217381,
     "landmark": 11615,
-    "pavement": 117539
+    "pavement": 117539,
+    "landmarkLight": 0
   }
 }
