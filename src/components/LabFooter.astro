@@ -1,0 +1,36 @@
+---
+interface Props {
+  date: string;
+  postHref: string;
+}
+const { date, postHref } = Astro.props;
+---
+
+<footer class="lab-footer">
+  <span class="author"><a href="/cv">Дармен Жолтай</a> · {date}</span>
+  <a href={postHref} target="_blank" rel="noopener noreferrer">Пост в LinkedIn&nbsp;↗</a>
+  <a href="/lab">другие разборы&nbsp;→</a>
+</footer>
+
+<style>
+  .lab-footer {
+    margin-top: 48px;
+    padding-top: 24px;
+    border-top: 0.5px solid var(--ink-line);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    font-family: var(--font);
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--ink-muted);
+  }
+  .lab-footer a {
+    color: var(--ink);
+    border-bottom: 0.5px solid var(--ink-line);
+  }
+  .lab-footer a:hover {
+    color: var(--teal-hover);
+    border-bottom-color: var(--teal);
+  }
+</style>

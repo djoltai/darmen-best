@@ -13,7 +13,7 @@ const COL = {
   bg:        '#faf3dd',
   text:      '#1a1a1a',
   textMuted: 'rgba(26,26,26,0.7)',
-  textFaint: 'rgba(26,26,26,0.45)',
+  textFaint: 'rgba(26,26,26,0.62)',
   teal:      '#07434b',
   tealSoft:  'rgba(7,67,75,0.10)',
   tealHi:    'rgba(7,67,75,0.4)',

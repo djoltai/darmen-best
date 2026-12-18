@@ -9,6 +9,8 @@ import '@fontsource/eb-garamond/600.css';
 import '../styles/global.css';
 import Wordmark from '../components/Wordmark.astro';
 import SectionHead from '../components/SectionHead.astro';
+
+const year = new Date().getFullYear();
 ---
 
 <html lang="ru">
@@ -75,26 +77,26 @@ import SectionHead from '../components/SectionHead.astro';
       <SectionHead title="Три компании" />
       <div class="rows">
         <div class="company-row">
-          <div class="kicker">2025<br />сооснователь</div>
+          <div class="kicker">2025<br />сооснователь, управляющий директор</div>
           <div class="content">
             <div class="title">KazDevLab</div>
             <div class="body">Продукт — emissions.kz: платформа экологического учёта и отчётности для промышленных предприятий.</div>
-            <div class="meta">product-market-fit · ERG, 17 объектов</div>
+            <div class="meta">ERG, 15 объектов · команда 20 человек</div>
           </div>
         </div>
         <div class="company-row">
           <div class="kicker">2026<br />сооснователь</div>
           <div class="content">
             <div class="title">Qazyna AI</div>
-            <div class="body">AI-first платформа бухгалтерского и финансового учёта для госсектора. Альтернатива 1С и Парусу.</div>
-            <div class="meta">MVP → prototype</div>
+            <div class="body">Казахстанская платформа бухгалтерского и финансового учёта для госучреждений: свой код, данные и инфраструктура в РК.</div>
+            <div class="meta">прототип · пилот в госсекторе с начала 2027</div>
           </div>
         </div>
         <div class="company-row">
           <div class="kicker">2026<br />сооснователь</div>
           <div class="content">
             <div class="title">QVision</div>
-            <div class="body">Образовательная экосистема: eOqulyq на E-Ink, интерактивные школьные решения и школьный дизайн-код «Адал Азамат».</div>
+            <div class="body">Образовательная экосистема: eOqulyq на E-Ink, интерактивные школьные решения и школьный дизайн-код «Адал Азамат». В пилоте eOqulyq время учителя на проверку работ сократилось с 6 до 2 часов в неделю.</div>
             <div class="meta">дизайн-код утверждён на уровне АП и Министерства просвещения</div>
           </div>
         </div>
@@ -106,14 +108,14 @@ import SectionHead from '../components/SectionHead.astro';
         <article class="case-block">
           <span class="tag">govtech · b2g erp</span>
           <h3 class="case-title">eAkimat — бюджетный процесс области в одном цифровом контуре</h3>
-          <div class="case-meta">7 областей · ≈1 500 пользователей · контур бюджета &gt;1 трлн ₸ · команда 70 на пике</div>
-          <p class="case-body">ERP для местных исполнительных органов: стратегическое и бюджетное планирование, исполнение бюджета. До eAkimat всё это жило в Excel, локальных базах и бумажных согласованиях. Возглавлял продукт в Center for Strategic Initiatives. После моего ухода из компании в 2025 году система продолжает работать у клиентов.</p>
+          <div class="case-meta">7 областей · ≈1 500 пользователей · через систему планировались расходы &gt;1&nbsp;трлн&nbsp;₸ · команда 70 на пике</div>
+          <p class="case-body">ERP для местных исполнительных органов: стратегическое и бюджетное планирование, исполнение бюджета. До eAkimat всё это жило в Excel, локальных базах и бумажных согласованиях. Возглавлял продукт в Center for Strategic Initiatives.</p>
         </article>
         <article class="case-block">
           <span class="tag">industrial · ecotech</span>
           <h3 class="case-title">emissions.kz — экологический учёт промышленности в едином контуре</h3>
-          <div class="case-meta">17 объектов ERG · цель 2026 — около ста объектов</div>
-          <p class="case-body">Платформа экологического учёта и отчётности для объектов I и II категорий. Разрешительная документация, первичные данные, контроль качества и отчётность раньше лежали по разным файлам. Теперь связаны: цифра в отчёте имеет источник, источник имеет основание в нормативке. AI-помощник отвечает за первичное наполнение данными и их кросс-проверку. AI-аудитор находит отклонения в отчётах ещё до сдачи и до проверки регулятором.</p>
+          <div class="case-meta">15 объектов ERG · команда 20 человек</div>
+          <p class="case-body">Платформа экологического учёта и отчётности для объектов I и II категорий. Разрешительная документация, первичные данные, контроль качества и отчётность раньше лежали по разным файлам. Теперь связаны: цифра в отчёте имеет источник, источник имеет основание в нормативке. AI-помощник отвечает за первичное наполнение данными и их кросс-проверку. AI-аудитор находит отклонения в отчётах ещё до сдачи и до проверки регулятором. Квартальный отчёт, на который у клиента уходило 3,5 недели работы четырёх экологов, теперь готовится за несколько дней.</p>
         </article>
         <article class="case-block">
           <span class="tag">edtech · дизайн-код</span>
@@ -136,16 +138,16 @@ import SectionHead from '../components/SectionHead.astro';
             <span class="edu-name">Technical University of Munich</span>
             <span class="edu-year">2015–2017</span>
           </div>
-          <p class="edu-degree">Магистр математических финансов и актуарной науки, с отличием.</p>
-          <p class="edu-aux">Дипломная работа — Statistical and Machine Learning Methods for the US National Football League.</p>
+          <p class="edu-degree">Магистр финансовой и актуарной математики, с отличием.</p>
+          <p class="edu-aux">Магистерская диссертация — Statistical and Machine Learning Methods for the US National Football League.</p>
         </div>
         <div class="edu-block">
           <div class="edu-head">
             <span class="edu-name">Purdue University</span>
             <span class="edu-year">2010–2014</span>
           </div>
-          <p class="edu-degree">Бакалавр прикладной статистики и бакалавр актуарной науки — оба с наивысшим отличием.</p>
-          <p class="edu-aux">Стипендиат программы «Болашак». Dean&rsquo;s&nbsp;List ×8.</p>
+          <p class="edu-degree">Бакалавриат по двум специальностям — прикладная статистика и актуарная математика, оба диплома с наивысшим отличием.</p>
+          <p class="edu-aux">Выпускник программы «Болашак». Dean&rsquo;s&nbsp;List ×8.</p>
         </div>
       </div>
 
@@ -223,7 +225,7 @@ import SectionHead from '../components/SectionHead.astro';
           <a href="https://www.linkedin.com/in/darmen-joltai/">LinkedIn&nbsp;↗</a>
           <a href="/">darmen.best</a>
         </div>
-        <div class="footer-copy">© 2026 Дармен Жолтай</div>
+        <div class="footer-copy">© {year} Дармен Жолтай</div>
       </footer>
     </article>
 

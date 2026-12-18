@@ -1,0 +1,55 @@
+---
+import '@fontsource/ibm-plex-sans/400.css';
+import '@fontsource/ibm-plex-sans/500.css';
+import '@fontsource/eb-garamond/600.css';
+import '../styles/global.css';
+import Wordmark from '../components/Wordmark.astro';
+---
+
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Такой страницы нет · darmen.best</title>
+  </head>
+  <body>
+    <article>
+      <header class="logo-row">
+        <Wordmark />
+      </header>
+
+      <h1>Такой страницы нет</h1>
+
+      <div class="links">
+        <a href="/">главная</a>
+        <a href="/lab">/lab</a>
+        <a href="/cv">/cv</a>
+      </div>
+    </article>
+
+    <style>
+      article {
+        max-width: 880px;
+        margin: 0 auto;
+        padding: 64px 24px 80px;
+        box-sizing: border-box;
+      }
+      .logo-row { margin-bottom: 96px; }
+      .links {
+        margin-top: 28px;
+        display: flex;
+        gap: 24px;
+        font-size: 15px;
+        flex-wrap: wrap;
+      }
+      @media (min-width: 768px) {
+        article { padding: 64px 64px 80px; }
+      }
+      @media (min-width: 1280px) {
+        article { padding: 64px 96px 80px; }
+      }
+    </style>
+  </body>
+</html>
