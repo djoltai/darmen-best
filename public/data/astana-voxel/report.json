@@ -1,0 +1,166 @@
+{
+  "rules": {
+    "osm-levels": 396,
+    "gba-check": 18,
+    "default": 39,
+    "override": 42,
+    "osm-height": 39,
+    "gba": 218,
+    "lrt-station": 2,
+    "parent": 8,
+    "monument": 9,
+    "shape": 1
+  },
+  "check": [
+    {
+      "id": "way/108292460",
+      "name": "Республикалық диагностикалық орталық",
+      "rule": "gba-check",
+      "height": 34
+    },
+    {
+      "id": "way/230358850",
+      "name": "\"Северное Cияние\" ТҮК",
+      "rule": "default",
+      "height": 6
+    },
+    {
+      "id": "way/230361895",
+      "name": "NCOC",
+      "rule": "default",
+      "height": 6
+    },
+    {
+      "id": "way/240909213",
+      "name": "",
+      "rule": "gba-check",
+      "height": 32
+    },
+    {
+      "id": "way/240909218",
+      "name": "Rixos President Astana",
+      "rule": "gba-check",
+      "height": 39
+    },
+    {
+      "id": "way/243067369",
+      "name": "",
+      "rule": "gba-check",
+      "height": 34
+    },
+    {
+      "id": "way/243301736",
+      "name": "1 Hub",
+      "rule": "gba-check",
+      "height": 43
+    },
+    {
+      "id": "way/245803020",
+      "name": "",
+      "rule": "gba-check",
+      "height": 44
+    },
+    {
+      "id": "way/258246797",
+      "name": "",
+      "rule": "gba-check",
+      "height": 52
+    },
+    {
+      "id": "way/506047814",
+      "name": "",
+      "rule": "gba-check",
+      "height": 38
+    },
+    {
+      "id": "way/582835992",
+      "name": "",
+      "rule": "gba-check",
+      "height": 61
+    },
+    {
+      "id": "way/1041590727",
+      "name": "",
+      "rule": "gba-check",
+      "height": 31
+    },
+    {
+      "id": "way/1042817544",
+      "name": "",
+      "rule": "gba-check",
+      "height": 35
+    },
+    {
+      "id": "way/1076838420",
+      "name": "",
+      "rule": "gba-check",
+      "height": 57
+    },
+    {
+      "id": "way/1076838421",
+      "name": "",
+      "rule": "gba-check",
+      "height": 53
+    },
+    {
+      "id": "way/1089701438",
+      "name": "Номад бизнес орталығы",
+      "rule": "gba-check",
+      "height": 44
+    },
+    {
+      "id": "way/1089701465",
+      "name": "",
+      "rule": "gba-check",
+      "height": 64
+    },
+    {
+      "id": "way/1089701518",
+      "name": "",
+      "rule": "gba-check",
+      "height": 32
+    },
+    {
+      "id": "way/1136604725",
+      "name": "",
+      "rule": "gba-check",
+      "height": 33
+    },
+    {
+      "id": "way/1383291292",
+      "name": "Қазақстан Республикасы Парламентінің Мәжілісі",
+      "rule": "default",
+      "height": 6
+    },
+    {
+      "id": "relation/3466338",
+      "name": "Транспорт Тауэр",
+      "rule": "default",
+      "height": 6
+    },
+    {
+      "id": "relation/8468487",
+      "name": "",
+      "rule": "default",
+      "height": 6
+    },
+    {
+      "id": "way/230403275",
+      "name": "",
+      "rule": "gba-check",
+      "height": 60
+    }
+  ],
+  "skippedOutlines": 25,
+  "buildings": 772,
+  "cells": {
+    "ground": 690512,
+    "road": 248566,
+    "water": 89596,
+    "green": 324791,
+    "building": 217381,
+    "landmark": 11615,
+    "pavement": 117539,
+    "landmarkLight": 0
+  }
+}
