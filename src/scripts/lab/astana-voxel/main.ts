@@ -73,6 +73,10 @@ async function start(stage: HTMLElement) {
   const controls = new OrbitControls(camera, renderer.domElement);
   controls.target.set(0, 0, 60);
   controls.enableDamping = true;
+  // На тач-экране шаг по умолчанию слишком резкий.
+  controls.rotateSpeed = 0.55;
+  controls.zoomSpeed = 0.6;
+  controls.panSpeed = 0.7;
   controls.maxPolarAngle = Math.PI * 0.47;
   controls.minDistance = 150;
   controls.maxDistance = 6000;
