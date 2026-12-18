@@ -1,0 +1,74 @@
+---
+import '@fontsource/ibm-plex-sans/400.css';
+import '@fontsource/ibm-plex-sans/500.css';
+import '@fontsource/jetbrains-mono/400.css';
+import '@fontsource/eb-garamond/600.css';
+import '../../styles/lab/astana-voxel.css';
+import Wordmark from '../../components/Wordmark.astro';
+import report from '../../../public/data/astana-voxel/report.json';
+
+const rules: [string, string][] = [
+  ['override', 'Ручная поправка с источником'],
+  ['osm-height', 'Высота из OpenStreetMap'],
+  ['lrt-station', 'Станция LRT, высота оценена'],
+  ['osm-levels', 'Этажность из OpenStreetMap × 3 м'],
+  ['parent', 'Часть без высоты — по контуру здания'],
+  ['gba', 'GlobalBuildingAtlas, ниже 30 м'],
+  ['gba-check', 'GlobalBuildingAtlas, от 30 м — возможно занижено'],
+  ['default', 'Нет данных, поставлено 6 м'],
+  ['monument', 'Памятник — условная метка 8 м'],
+];
+const counts = report.rules as Record<string, number>;
+---
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Астана в вокселях · darmen.best</title>
+    <meta name="description" content="Воксельная модель левого берега Астаны от Хан Шатыра до Ак Орды, собранная из открытых данных." />
+  </head>
+  <body class="astana-voxel-page">
+    <header class="av-col av-header">
+      <Wordmark />
+    </header>
+    <main>
+      <section class="av-col av-intro">
+        <p class="av-kicker">lab · эксперимент · этап 1</p>
+        <h1 class="av-h1">Астана в вокселях</h1>
+        <p class="av-p">Левый берег от Хан Шатыра через Байтерек до Ак Орды и Ишима: 4 × 1,7 км, один воксель — 2 метра. Модель собрана из открытых данных, без лидара и аэросъёмки.</p>
+        <p class="av-p av-p--muted">Здания пока стоят призмами по контурам. Настоящих форм, цветов фасадов и деревьев нет — это следующие этапы.</p>
+      </section>
+
+      <div class="av-stage" data-astana-stage>
+        <p class="av-status av-status--loading">Загружаю модель</p>
+        <p class="av-status av-status--error">Модель не загрузилась. Нужен браузер с WebGL 2.</p>
+      </div>
+
+      <section class="av-col av-notes">
+        <p class="av-hint">Тяните, чтобы повернуть. Колесо или щипок — приблизить. Правая кнопка или два пальца — сдвинуть.</p>
+
+        <h2 class="av-h2">Откуда высоты</h2>
+        <p class="av-p">В области {report.buildings} зданий, частей зданий и памятников. Высота каждого взята из первого источника, где она есть:</p>
+        <table class="av-table">
+          <thead>
+            <tr><th>Источник</th><th>Зданий</th></tr>
+          </thead>
+          <tbody>
+            {rules.map(([key, label]) => (
+              <tr><td>{label}</td><td>{counts[key] ?? 0}</td></tr>
+            ))}
+          </tbody>
+        </table>
+        <p class="av-small"><span class="av-swatch"></span>Знаковые здания: высота сверена с Википедией или с тегами OpenStreetMap. Тем же цветом — эстакада LRT; высота настила, 9 м, — оценка: опоры линии бывают от 5 до 18 м.</p>
+        <p class="av-small">Данные: © OpenStreetMap contributors, ODbL; GlobalBuildingAtlas, CC BY-NC 4.0. Идея и референс — <a href="https://p.migdal.pl/warsaw-vibe-voxel/">Warsaw in voxels</a> Петра Мигдала.</p>
+      </section>
+    </main>
+    <script>
+      import '../../scripts/lab/astana-voxel/main.ts';
+    </script>
+  </body>
+</html>
