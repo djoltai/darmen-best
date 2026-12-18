@@ -4,6 +4,9 @@
 
 - **`/lab/astana-voxel`, этап 1** — реализован 2026-12-18, ждёт визуальной
   проверки. Бриф: `docs/handoffs/2026-12-17-astana-voxel-stage1-handoff.md`.
+- **`/lab/astana-voxel`, этап 2** — формы семи ориентиров. Бриф написан
+  2026-12-18, ждёт четырёх решений:
+  `docs/handoffs/2026-12-18-astana-voxel-stage2-handoff.md`.
 
 ## Дальше
 

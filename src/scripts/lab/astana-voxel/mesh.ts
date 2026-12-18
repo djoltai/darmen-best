@@ -91,6 +91,73 @@ export function buildMesh(grid: Grid, colorOf: (material: number, height: number
   return { positions: new Float32Array(pos), colors: new Float32Array(col), indices: new Uint32Array(idx) };
 }
 
+export interface Spans {
+  count: number;
+  i: Uint16Array;
+  j: Uint16Array;
+  z0: Uint8Array;
+  z1: Uint8Array;
+  materials: Uint8Array;
+}
+
+/** Меш форм ориентиров: отрезки могут висеть над землёй, поэтому у них есть низ. */
+export function buildSpans(spans: Spans, grid: Pick<Grid, 'cols' | 'rows' | 'voxel'>, colorOf: (material: number, height: number) => Rgb): Mesh {
+  const { cols, rows, voxel } = grid;
+  const pos: number[] = [];
+  const col: number[] = [];
+  const idx: number[] = [];
+  const x = (i: number) => (i - cols / 2) * voxel;
+  const z = (j: number) => (rows / 2 - j) * voxel;
+  const quad = (corners: number[][], rgb: Rgb, shade: number) => {
+    const base = pos.length / 3;
+    for (const c of corners) {
+      pos.push(c[0], c[1], c[2]);
+      col.push(rgb[0] * shade, rgb[1] * shade, rgb[2] * shade);
+    }
+    idx.push(base, base + 1, base + 2, base, base + 2, base + 3);
+  };
+
+  const byCell = new Map<number, number[][]>();
+  for (let k = 0; k < spans.count; k++) {
+    const key = spans.j[k] * cols + spans.i[k];
+    const list = byCell.get(key) ?? [];
+    list.push([spans.z0[k], spans.z1[k]]);
+    byCell.set(key, list);
+  }
+  // Части отрезка [a, b), не закрытые отрезками соседней клетки.
+  const open = (a: number, b: number, neighbour: number[][] = []) => {
+    const out: number[][] = [];
+    let from = a;
+    for (const [n0, n1] of neighbour) {
+      if (n1 <= from || n0 >= b) continue;
+      if (n0 > from) out.push([from, n0]);
+      from = Math.max(from, n1);
+    }
+    if (from < b) out.push([from, b]);
+    return out;
+  };
+
+  for (let k = 0; k < spans.count; k++) {
+    const [i, j, a, b] = [spans.i[k], spans.j[k], spans.z0[k], spans.z1[k]];
+    const rgb = colorOf(spans.materials[k], b * voxel);
+    const [x0, x1, zN, zS] = [x(i), x(i + 1), z(j), z(j + 1)];
+    quad([[x0, b * voxel, zN], [x1, b * voxel, zN], [x1, b * voxel, zS], [x0, b * voxel, zS]], rgb, SHADE.top);
+    if (a > 0) quad([[x0, a * voxel, zN], [x1, a * voxel, zN], [x1, a * voxel, zS], [x0, a * voxel, zS]], rgb, 0.56);
+    const sides: [number, number[][], number][] = [
+      [j * cols + i + 1, [[x1, zN], [x1, zS]], SHADE.uPlus],
+      [j * cols + i - 1, [[x0, zN], [x0, zS]], SHADE.uMinus],
+      [(j + 1) * cols + i, [[x0, zS], [x1, zS]], SHADE.vPlus],
+      [(j - 1) * cols + i, [[x0, zN], [x1, zN]], SHADE.vMinus],
+    ];
+    for (const [key, [p, q], shade] of sides) {
+      for (const [lo, hi] of open(a, b, byCell.get(key))) {
+        quad([[p[0], hi * voxel, p[1]], [q[0], hi * voxel, q[1]], [q[0], lo * voxel, q[1]], [p[0], lo * voxel, p[1]]], rgb, shade);
+      }
+    }
+  }
+  return { positions: new Float32Array(pos), colors: new Float32Array(col), indices: new Uint32Array(idx) };
+}
+
 const DECK_HALF_WIDTH = 2.2;
 const DECK_THICKNESS = 1.6;
 const PILLAR_STEP = 30;

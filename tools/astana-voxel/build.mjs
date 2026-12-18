@@ -4,6 +4,7 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 import * as config from './config.mjs';
+import { LANDMARKS, voxelize } from './landmarks.mjs';
 
 export const MAT = { ground: 0, road: 1, water: 2, green: 3, building: 4, landmark: 5, pavement: 6 };
 export const FLOOR_M = 3;
@@ -156,7 +157,7 @@ const isClosed = (el) =>
   el.type === 'way' && el.geometry.length > 3 &&
   el.geometry[0].lat === el.geometry.at(-1).lat && el.geometry[0].lon === el.geometry.at(-1).lon;
 
-export function build(elements, gba, overrides, cfg) {
+export function build(elements, gba, overrides, cfg, landmarks = []) {
   const cols = Math.round(cfg.LENGTH_M / cfg.VOXEL_M);
   const rows = Math.round(cfg.WIDTH_M / cfg.VOXEL_M);
   const project = projector(cfg);
@@ -167,8 +168,13 @@ export function build(elements, gba, overrides, cfg) {
 
   const green = [], water = [], paths = [], roads = [], plazas = [], outlines = [], parts = [], rails = [];
   const monuments = [];
+  // Здания с ручной формой призмой не рисуем, только запоминаем контур.
+  const shaped = new Map(landmarks.flatMap((lm) => lm.replaces.map((id) => [id, lm])));
+  const shapedEls = new Map();
   for (const el of elements) {
     const t = tagsOf(el);
+    const lm = shaped.get(`${el.type}/${el.id}`);
+    if (lm) { shapedEls.set(lm, [...(shapedEls.get(lm) ?? []), el]); continue; }
     if (el.type === 'node') {
       if (t.historic || t.name) monuments.push(el);
       continue;
@@ -276,33 +282,51 @@ export function build(elements, gba, overrides, cfg) {
     if (cells.length) paint(el, cells, { height: cfg.MONUMENT_M, rule: 'monument' }, true);
   }
 
+  const spans = [];
+  for (const [lm, els] of shapedEls) {
+    const cells = els.flatMap(cellsOf);
+    if (!cells.length) continue;
+    const is = cells.map((c) => c % cols);
+    const js = cells.map((c) => Math.floor(c / cols));
+    const ci = (Math.min(...is) + Math.max(...is) + 1) / 2;
+    const cj = (Math.min(...js) + Math.max(...js) + 1) / 2;
+    for (const span of voxelize(lm, ci, cj, cfg.VOXEL_M, cols, rows)) spans.push([...span, MAT.landmark]);
+    report.rules.shape = (report.rules.shape ?? 0) + 1;
+    report.buildings++;
+  }
+
   const round = (v) => Math.round(v * 10) / 10;
   const lrt = rails.flatMap((el) => clipLine(el.geometry.map(project), cols, rows))
     .map((line) => line.map(([x, y]) => [round(x), round(y)]));
 
-  return { cols, rows, heights, materials, report, lrt };
+  return { cols, rows, heights, materials, report, lrt, spans };
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const here = new URL('./', import.meta.url);
   const read = (name) => JSON.parse(readFileSync(new URL(name, here), 'utf8'));
-  const { cols, rows, heights, materials, report, lrt } = build(
-    read('raw/osm.json').elements, read('raw/gba.json'), read('overrides.json'), config,
+  const { cols, rows, heights, materials, report, lrt, spans } = build(
+    read('raw/osm.json').elements, read('raw/gba.json'), read('overrides.json'), config, LANDMARKS,
   );
   const out = new URL('../../public/data/astana-voxel/', here);
   mkdirSync(out, { recursive: true });
   const grid = gzipSync(Buffer.concat([heights, materials]), { level: 9 });
   writeFileSync(new URL('grid.bin.gz', out), grid);
+  // Отрезки по полям: i и j по два байта, затем z0, z1 и материал.
+  const u16 = (k) => Buffer.from(Uint16Array.from(spans, (s) => s[k]).buffer);
+  const u8 = (k) => Buffer.from(Uint8Array.from(spans, (s) => s[k]));
+  const shapes = gzipSync(Buffer.concat([u16(0), u16(1), u8(2), u8(3), u8(4)]), { level: 9 });
+  writeFileSync(new URL('landmarks.bin.gz', out), shapes);
   const names = Object.keys(MAT);
   const cells = Object.fromEntries(names.map((n) => [n, 0]));
   for (const m of materials) cells[names[m]]++;
   writeFileSync(new URL('meta.json', out), JSON.stringify({
     cols, rows, voxel: config.VOXEL_M, center: config.CENTER, axisDeg: config.AXIS_DEG, materials: names,
-    lrt: { deckM: config.LRT_DECK_M, lines: lrt },
+    lrt: { deckM: config.LRT_DECK_M, lines: lrt }, spans: spans.length,
     attribution: '© OpenStreetMap contributors (ODbL); GlobalBuildingAtlas (CC BY-NC 4.0)',
   }) + '\n');
   writeFileSync(new URL('report.json', out), JSON.stringify({ ...report, cells }, null, 2) + '\n');
-  console.log(`${cols}×${rows}, grid.bin.gz ${(grid.length / 1024).toFixed(0)} КБ`);
+  console.log(`${cols}×${rows}, grid.bin.gz ${(grid.length / 1024).toFixed(0)} КБ, landmarks.bin.gz ${(shapes.length / 1024).toFixed(1)} КБ, отрезков ${spans.length}`);
   console.log(report.rules, 'контуров скрыто частями:', report.skippedOutlines, 'на проверку:', report.check.length, 'линий LRT:', lrt.length);
   console.log(cells);
 }

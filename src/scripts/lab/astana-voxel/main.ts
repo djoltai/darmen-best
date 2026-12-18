@@ -3,7 +3,7 @@ import {
   PerspectiveCamera, Scene, WebGLRenderer,
 } from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
-import { buildMesh, buildViaduct, type Mesh as MeshData, type Rgb } from './mesh';
+import { buildMesh, buildSpans, buildViaduct, type Mesh as MeshData, type Rgb } from './mesh';
 
 const DATA = '/data/astana-voxel/';
 // Порядок материалов — как в tools/astana-voxel/build.mjs.
@@ -39,17 +39,29 @@ async function gunzip(res: Response): Promise<Uint8Array> {
 }
 
 async function start(stage: HTMLElement) {
-  const [meta, gridRes] = await Promise.all([
+  const [meta, gridRes, shapesRes] = await Promise.all([
     fetch(DATA + 'meta.json').then((r) => r.json()),
     fetch(DATA + 'grid.bin.gz'),
+    fetch(DATA + 'landmarks.bin.gz'),
   ]);
   if (!gridRes.ok) throw new Error(`grid.bin.gz: ${gridRes.status}`);
+  if (!shapesRes.ok) throw new Error(`landmarks.bin.gz: ${shapesRes.status}`);
   const raw = await gunzip(gridRes);
   const cells = meta.cols * meta.rows;
   const mesh = buildMesh(
     { cols: meta.cols, rows: meta.rows, voxel: meta.voxel, heights: raw.subarray(0, cells), materials: raw.subarray(cells) },
     (material, height) => flat[material] ?? building(height),
   );
+
+  const colorOf = (material: number, height: number) => flat[material] ?? building(height);
+  const packed = await gunzip(shapesRes);
+  const n: number = meta.spans;
+  // Копия нужна ради выравнивания: Uint16Array не строится с нечётного смещения.
+  const words = new Uint16Array(packed.slice(0, n * 4).buffer);
+  const shapes = buildSpans({
+    count: n, i: words.subarray(0, n), j: words.subarray(n),
+    z0: packed.subarray(n * 4, n * 5), z1: packed.subarray(n * 5, n * 6), materials: packed.subarray(n * 6),
+  }, meta, colorOf);
 
   const viaduct = buildViaduct(meta.lrt.lines, meta, meta.lrt.deckM, flat[LANDMARK]);
   const material = new MeshBasicMaterial({ vertexColors: true, side: DoubleSide });
@@ -67,7 +79,7 @@ async function start(stage: HTMLElement) {
   stage.append(renderer.domElement);
 
   const scene = new Scene();
-  scene.add(toObject(mesh), toObject(viaduct));
+  scene.add(toObject(mesh), toObject(viaduct), toObject(shapes));
 
   const camera = new PerspectiveCamera(32, 1, 10, 12000);
   const controls = new OrbitControls(camera, renderer.domElement);

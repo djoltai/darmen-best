@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { fillRings, fillLine, stitchRings, clipLine, pickHeight, build, MAT } from './build.mjs';
+import { sphere, cylinder, union, voxelize, LANDMARKS } from './landmarks.mjs';
 
 const count = (rings, cols = 20, rows = 20) => {
   let n = 0;
@@ -159,4 +160,43 @@ test('знаковое без выделения красится как обы�
     [way(1, { building: 'yes' }, [20, 20, 20])], {}, { 'way/1': { landmark: true } }, cfg,
   );
   assert.equal(materials[15 * cols + 15], MAT.building);
+});
+
+const volume = (spans) => spans.reduce((n, s) => n + s[3] - s[2], 0);
+const shape = (solid, radius, height) => voxelize({ solid, radius, height }, 20, 20, 2, 40, 40);
+
+test('цилиндр: объём и высота в вокселях', () => {
+  const spans = shape(cylinder(0, 20, 10), 10, 20);
+  assert.ok(Math.abs(volume(spans) * 8 - Math.PI * 100 * 20) / (Math.PI * 100 * 20) < 0.05);
+  assert.ok(spans.every((s) => s[2] === 0 && s[3] === 10));
+});
+
+test('сфера над землёй симметрична и даёт свес', () => {
+  const spans = shape(sphere(0, 0, 30, 10), 10, 40);
+  assert.ok(spans.every((s) => s[2] > 0));
+  const key = new Set(spans.map((s) => s.join()));
+  for (const [i, j, z0, z1] of spans) assert.ok(key.has([39 - i, 39 - j, z0, z1].join()));
+  assert.ok(Math.abs(volume(spans) * 8 - (4 / 3) * Math.PI * 1000) / ((4 / 3) * Math.PI * 1000) < 0.08);
+});
+
+test('отрезки одной клетки не пересекаются и не касаются', () => {
+  const spans = shape(union(cylinder(0, 10, 4), sphere(0, 0, 30, 10)), 10, 40);
+  const byCell = new Map();
+  for (const [i, j, z0, z1] of spans) byCell.set(`${i},${j}`, [...(byCell.get(`${i},${j}`) ?? []), [z0, z1]]);
+  assert.ok([...byCell.values()].some((list) => list.length === 2));
+  for (const list of byCell.values()) {
+    for (let k = 1; k < list.length; k++) assert.ok(list[k][0] > list[k - 1][1]);
+  }
+});
+
+test('форма ориентира заменяет призму и держит высоту', () => {
+  const lm = { ...LANDMARKS[0], replaces: ['way/1'] };
+  const { heights, spans, cols } = build(
+    [way(1, { building: 'yes', height: '105' }, [10, 10, 10])], {}, {}, { ...cfg, LENGTH_M: 80, WIDTH_M: 80 }, [lm],
+  );
+  assert.equal(heights[15 * cols + 15], 0);
+  const top = Math.max(...spans.map((s) => s[3]));
+  assert.ok(Math.abs(top * 2 - lm.height) <= 2);
+  assert.ok(spans.some((s) => s[2] > 0));
+  assert.ok(spans.every((s) => s[4] === MAT.landmark));
 });
