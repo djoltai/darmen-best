@@ -1,0 +1,14 @@
+---
+// Код сайта в GoatCounter: <code>.goatcounter.com.
+const code = 'darmen';
+---
+
+{code && (
+  <>
+    <script is:inline>
+      // Превью на *.vercel.app не считаем: только боевой домен.
+      if (!/(^|\.)darmen\.best$/.test(location.hostname)) window.goatcounter = { no_onload: true };
+    </script>
+    <script is:inline data-goatcounter={`https://${code}.goatcounter.com/count`} async src="https://gc.zgo.at/count.js"></script>
+  </>
+)}
