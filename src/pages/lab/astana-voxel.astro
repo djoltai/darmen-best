@@ -17,6 +17,7 @@ const rules: [string, string][] = [
   ['gba-check', 'GlobalBuildingAtlas, от 30 м — возможно занижено'],
   ['default', 'Нет данных, поставлено 6 м'],
   ['monument', 'Памятник — условная метка 8 м'],
+  ['shape', 'Ориентир — форма собрана вручную'],
 ];
 const counts = report.rules as Record<string, number>;
 ---
@@ -37,10 +38,10 @@ const counts = report.rules as Record<string, number>;
     </header>
     <main>
       <section class="av-col av-intro">
-        <p class="av-kicker">lab · эксперимент · этап 1</p>
+        <p class="av-kicker">lab · эксперимент · этап 2</p>
         <h1 class="av-h1">Астана в вокселях</h1>
         <p class="av-p">Левый берег от Хан Шатыра через Байтерек до Ак Орды и Ишима: 4 × 1,7 км, один воксель — 2 метра. Модель собрана из открытых данных, без лидара и аэросъёмки.</p>
-        <p class="av-p av-p--muted">Здания пока стоят призмами по контурам. Настоящих форм, цветов фасадов и деревьев нет — это следующие этапы.</p>
+        <p class="av-p av-p--muted">Семь ориентиров собраны вручную: Хан Шатыр, Байтерек, Ак Орда, мечеть аль-Фараби, Астана Опера, Abu Dhabi Plaza и «Северное сияние». Остальные здания стоят призмами по контурам. Цветов фасадов и деревьев нет — это следующие этапы.</p>
       </section>
 
       <div class="av-stage" data-astana-stage>

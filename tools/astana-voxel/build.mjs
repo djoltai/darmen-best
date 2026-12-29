@@ -217,6 +217,9 @@ export function build(elements, gba, overrides, cfg, landmarks = []) {
   const partMask = new Uint8Array(cols * rows);
   const partCells = parts.map(cellsOf);
   for (const cells of partCells) for (const c of cells) partMask[c] = 1;
+  // Части с ручной формой тоже закрывают контур: иначе стилобат под ними
+  // возьмёт высоту башен из набора.
+  for (const els of shapedEls.values()) for (const el of els) for (const c of cellsOf(el)) partMask[c] = 1;
 
   const draw = (el, cells, hasParts = false, inherited = false) => {
     if (!cells.length) return;

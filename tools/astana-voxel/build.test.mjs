@@ -222,3 +222,12 @@ test('светлое выделение в сетке — отдельный м�
   );
   assert.equal(materials[15 * cols + 15], MAT.landmarkLight);
 });
+
+test('стилобат под башней с формой не берёт высоту набора', () => {
+  const lm = { ...LANDMARKS[0], replaces: ['way/2'] };
+  const { heights, cols } = build(
+    [way(1, { building: 'yes' }, [10, 10, 60]), way(2, { 'building:part': 'yes' }, [20, 20, 10])],
+    { osm1KAZ: { height: 124 } }, {}, cfg, [lm],
+  );
+  assert.equal(heights[10 * cols + 10], 3);
+});

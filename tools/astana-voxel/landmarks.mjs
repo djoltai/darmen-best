@@ -171,4 +171,40 @@ const opera = {
   },
 };
 
-export const LANDMARKS = [baiterek, khanShatyr, mosque, akOrda, opera];
+// Abu Dhabi Plaza, главная башня. Высота 310,8 м — Skyscraper Center. План
+// 37 × 54 м и плечи в 21 и 46 этажей по 3 м — части здания в OSM. Уступы
+// венца выше 250 м — оценка по фотографиям. Остальные башни комплекса и
+// подиум остаются в сетке: они в OSM уже разбиты на части.
+const plazaTower = (x, y, z) => {
+  if (Math.abs(x) >= 18.5 || y < -27 || y >= 27) return false;
+  if (y < -13) return z < 63;
+  if (y >= 15) return z < 138;
+  if (z < 250) return true;
+  if (z < 285) return Math.abs(x) < 14.5 && y >= -10 && y < 12;
+  return z < 310.8 && Math.abs(x) < 10.5 && y >= -7 && y < 9;
+};
+const abuDhabiPlaza = {
+  id: 'abu-dhabi-plaza',
+  replaces: ['way/486561786', 'way/1373723368', 'way/1373723369', 'way/1373723370'],
+  radius: 30,
+  height: 310.8,
+  make: () => plazaTower,
+};
+
+// «Северное сияние». Высоты 140, 125 и 110 м — Википедия, список высотных
+// зданий Астаны; место каждой башни — её контур в OSM, план около 34 × 34 м.
+// Волна фасада и скос крыши — оценка по фотографиям.
+const wavy = (height, phase) => (x, y, z) => {
+  const centre = 3.5 * Math.sin((z / 70) * 2 * Math.PI + phase);
+  return Math.abs(y) < 16 && Math.abs(x - centre) < 14 && z < height - 10 * (0.5 - (x - centre) / 28);
+};
+const LIGHTS = [['way/230358851', 140, 0], ['way/230358853', 125, 2], ['way/230358852', 110, 4]];
+const northernLights = {
+  id: 'northern-lights',
+  replaces: LIGHTS.map(([id]) => id),
+  radius: 70,
+  height: 140,
+  make: (where) => union(...LIGHTS.map(([id, height, phase]) => shift(wavy(height, phase), where(id)))),
+};
+
+export const LANDMARKS = [baiterek, khanShatyr, mosque, akOrda, opera, abuDhabiPlaza, northernLights];
