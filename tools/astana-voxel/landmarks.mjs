@@ -188,7 +188,7 @@ const abuDhabiPlaza = {
   replaces: ['way/486561786', 'way/1373723368', 'way/1373723369', 'way/1373723370'],
   radius: 30,
   height: 310.8,
-  make: () => plazaTower,
+  make: () => union((x, y, z) => z >= 250 && plazaTower(x, y, z), tint(plazaTower, LIGHT)),
 };
 
 // «Северное сияние». Высоты 140, 125 и 110 м — Википедия, список высотных
@@ -204,7 +204,7 @@ const northernLights = {
   replaces: LIGHTS.map(([id]) => id),
   radius: 70,
   height: 140,
-  make: (where) => union(...LIGHTS.map(([id, height, phase]) => shift(wavy(height, phase), where(id)))),
+  make: (where) => tint(union(...LIGHTS.map(([id, height, phase]) => shift(wavy(height, phase), where(id)))), LIGHT),
 };
 
 export const LANDMARKS = [baiterek, khanShatyr, mosque, akOrda, opera, abuDhabiPlaza, northernLights];
