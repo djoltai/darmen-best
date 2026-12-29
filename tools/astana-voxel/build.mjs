@@ -170,11 +170,15 @@ export function build(elements, gba, overrides, cfg, landmarks = []) {
   const monuments = [];
   // Здания с ручной формой призмой не рисуем, только запоминаем контур.
   const shaped = new Map(landmarks.flatMap((lm) => lm.replaces.map((id) => [id, lm])));
+  // Якорь остаётся призмой в сетке и только задаёт форме место.
+  const anchored = new Map(landmarks.flatMap((lm) => (lm.anchors ?? []).map((id) => [id, lm])));
   const shapedEls = new Map();
   for (const el of elements) {
     const t = tagsOf(el);
-    const lm = shaped.get(`${el.type}/${el.id}`);
-    if (lm) { shapedEls.set(lm, [...(shapedEls.get(lm) ?? []), el]); continue; }
+    const key = `${el.type}/${el.id}`;
+    const lm = shaped.get(key) ?? anchored.get(key);
+    if (lm) shapedEls.set(lm, [...(shapedEls.get(lm) ?? []), el]);
+    if (shaped.has(key)) continue;
     if (el.type === 'node') {
       if (t.historic || t.name) monuments.push(el);
       continue;

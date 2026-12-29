@@ -4,12 +4,12 @@
     "gba-check": 18,
     "default": 39,
     "override": 38,
-    "osm-height": 37,
+    "osm-height": 35,
     "gba": 218,
     "lrt-station": 2,
     "parent": 7,
     "monument": 9,
-    "shape": 3
+    "shape": 5
   },
   "check": [
     {
@@ -154,13 +154,13 @@
   "skippedOutlines": 24,
   "buildings": 763,
   "cells": {
-    "ground": 693764,
+    "ground": 693974,
     "road": 248566,
     "water": 89596,
     "green": 324791,
     "building": 217381,
-    "landmark": 7627,
+    "landmark": 2751,
     "pavement": 117549,
-    "landmarkLight": 726
+    "landmarkLight": 5392
   }
 }

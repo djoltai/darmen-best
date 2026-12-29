@@ -130,4 +130,45 @@ const mosque = {
   ),
 };
 
-export const LANDMARKS = [baiterek, khanShatyr, mosque];
+// Ак Орда. Высота со шпилем 86 м — akorda.kz; барабан 33 м в поперечнике и
+// купол с отметки 30 до 52 м — части здания в OSM. Корпус и крылья остаются
+// призмами в сетке. Профиль шпиля — оценка. Колоннады нет: в 2 м на воксель
+// колонны сливаются со стеной.
+const akOrda = {
+  id: 'ak-orda',
+  replaces: ['relation/19117253', 'way/1385550966'],
+  radius: 18,
+  height: 86,
+  make: () => union(
+    revolve(52, 86, (z) => lerp(3, 1.6, (z - 52) / 20)),
+    (x, y, z) => z >= 30 && (x * x + y * y) / 16.5 ** 2 + ((z - 30) / 22) ** 2 < 1,
+    tint(cylinder(0, 34, 16.5), LIGHT),
+  ),
+};
+
+// Астана Опера. Главный фасад южный — проверено по панораме; корпус остаётся
+// призмами в сетке, 32 м по Википедии. Здесь портик перед фасадом: колонны,
+// антаблемент, фронтон и квадрига. Все размеры портика — оценка по фотографиям.
+const PORTICO = { half: 30, depth: 10, columns: 22, beam: 26, apex: 35, top: 40 };
+const opera = {
+  id: 'astana-opera',
+  replaces: [],
+  anchors: ['way/240909217'],
+  radius: 100,
+  height: PORTICO.top,
+  make: (where) => {
+    // Южный край главного объёма: его контур в OSM — 165 м вдоль оси.
+    const front = where('way/240909217')[1] - 82.5;
+    const inFront = (y) => y < front && y >= front - PORTICO.depth;
+    const columns = (x, y, z) => z < PORTICO.columns && Math.abs(x) < PORTICO.half
+      && y < front - PORTICO.depth + 2 && y >= front - PORTICO.depth && Math.floor((x + PORTICO.half) / 2) % 3 === 0;
+    const beam = (x, y, z) => z >= PORTICO.columns && z < PORTICO.beam && Math.abs(x) < PORTICO.half + 2 && inFront(y);
+    const pediment = (x, y, z) => z >= PORTICO.beam && inFront(y)
+      && z < PORTICO.beam + (PORTICO.apex - PORTICO.beam) * (1 - Math.abs(x) / (PORTICO.half + 2));
+    const quadriga = (x, y, z) => z >= PORTICO.apex - 3 && z < PORTICO.top && Math.abs(x) < 4
+      && y < front - 2 && y >= front - 8;
+    return union(quadriga, tint(columns, LIGHT), tint(beam, LIGHT), tint(pediment, LIGHT));
+  },
+};
+
+export const LANDMARKS = [baiterek, khanShatyr, mosque, akOrda, opera];
