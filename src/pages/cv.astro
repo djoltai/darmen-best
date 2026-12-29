@@ -9,6 +9,7 @@ import '@fontsource/eb-garamond/600.css';
 import '../styles/global.css';
 import Wordmark from '../components/Wordmark.astro';
 import SectionHead from '../components/SectionHead.astro';
+import Analytics from '../components/Analytics.astro';
 
 const year = new Date().getFullYear();
 ---
@@ -47,6 +48,7 @@ const year = new Date().getFullYear();
 
     <!-- Canonical -->
     <link rel="canonical" href="https://darmen.best/cv" />
+    <Analytics />
   </head>
   <body>
     <article>
@@ -88,7 +90,7 @@ const year = new Date().getFullYear();
           <div class="kicker">2026<br />сооснователь</div>
           <div class="content">
             <div class="title">Qazyna AI</div>
-            <div class="body">Казахстанская платформа бухгалтерского и финансового учёта для госучреждений: свой код, данные и инфраструктура в РК.</div>
+            <div class="body">Казахстанская платформа бухгалтерского и финансового учёта для госучреждений: свой код, данные и инфраструктура в РК. Альтернатива 1С.</div>
             <div class="meta">прототип · пилот в госсекторе с начала 2027</div>
           </div>
         </div>
@@ -101,21 +103,21 @@ const year = new Date().getFullYear();
           </div>
         </div>
       </div>
-      <p class="advisory">Плюс advisory и commercial origination в корпоративной data &amp; AI-платформе энергетического холдинга. Бюджет 980,1 млн ₸, 2025–2026.</p>
+      <p class="advisory">В 2025–2026 — advisory и commercial origination в корпоративной data &amp; AI-платформе энергетического холдинга, бюджет 980,1 млн ₸.</p>
 
       <SectionHead title="Избранные кейсы" />
       <div class="cases">
-        <article class="case-block">
-          <span class="tag">govtech · b2g erp</span>
-          <h3 class="case-title">eAkimat — бюджетный процесс области в одном цифровом контуре</h3>
-          <div class="case-meta">7 областей · ≈1 500 пользователей · через систему планировались расходы &gt;1&nbsp;трлн&nbsp;₸ · команда 70 на пике</div>
-          <p class="case-body">ERP для местных исполнительных органов: стратегическое и бюджетное планирование, исполнение бюджета. До eAkimat всё это жило в Excel, локальных базах и бумажных согласованиях. Возглавлял продукт в Center for Strategic Initiatives.</p>
-        </article>
         <article class="case-block">
           <span class="tag">industrial · ecotech</span>
           <h3 class="case-title">emissions.kz — экологический учёт промышленности в едином контуре</h3>
           <div class="case-meta">15 объектов ERG · команда 20 человек</div>
           <p class="case-body">Платформа экологического учёта и отчётности для объектов I и II категорий. Разрешительная документация, первичные данные, контроль качества и отчётность раньше лежали по разным файлам. Теперь связаны: цифра в отчёте имеет источник, источник имеет основание в нормативке. AI-помощник отвечает за первичное наполнение данными и их кросс-проверку. AI-аудитор находит отклонения в отчётах ещё до сдачи и до проверки регулятором. Квартальный отчёт, на который у клиента уходило 3,5 недели работы четырёх экологов, теперь готовится за несколько дней.</p>
+        </article>
+        <article class="case-block">
+          <span class="tag">govtech · b2g erp</span>
+          <h3 class="case-title">eAkimat — бюджетный процесс области в одном цифровом контуре</h3>
+          <div class="case-meta">7 областей · ≈1 500 пользователей · через систему планировались расходы &gt;1&nbsp;трлн&nbsp;₸ · команда 70 на пике</div>
+          <p class="case-body">ERP для местных исполнительных органов: стратегическое и бюджетное планирование, исполнение бюджета. До eAkimat всё это жило в Excel, локальных базах и бумажных согласованиях. Возглавлял продукт в Center for Strategic Initiatives.</p>
         </article>
         <article class="case-block">
           <span class="tag">edtech · дизайн-код</span>
@@ -127,7 +129,7 @@ const year = new Date().getFullYear();
           <span class="tag">enterprise · data &amp; ai</span>
           <h3 class="case-title">Корпоративная data &amp; AI-платформа энергетического холдинга</h3>
           <div class="case-meta">бюджет 980,1 млн ₸ · 4 дочерние организации с субДЗО · 6+ AI-сценариев</div>
-          <p class="case-body">Один из стратегических холдингов энергетического сектора. Сначала — единая платформа данных группы: озеро данных, хранилище, веб-портал, дашборды. И только потом AI поверх, не AI поверх legacy. Моя роль — commercial origination и advisory: структурирование сделки и архитектура.</p>
+          <p class="case-body">Один из стратегических холдингов энергетического сектора. Порядок был такой: сначала — единая платформа данных группы: озеро данных, хранилище, веб-портал, дашборды. И только потом AI поверх, не AI поверх legacy. Я отвечал за commercial origination и advisory: структурировал сделку и консультировал по архитектуре.</p>
         </article>
       </div>
 

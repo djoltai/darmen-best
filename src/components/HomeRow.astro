@@ -5,12 +5,13 @@ interface Props {
   body: string;
   href?: string;
   meta?: string;
+  event?: string;
 }
-const { kicker, title, body, href, meta } = Astro.props;
+const { kicker, title, body, href, meta, event } = Astro.props;
 ---
 
 {href ? (
-  <a href={href} class="home-row">
+  <a href={href} class="home-row" data-goatcounter-click={event} data-goatcounter-title={event && title}>
     <div class="kicker">{kicker}</div>
     <div class="content">
       <div class="title">{title}</div>
