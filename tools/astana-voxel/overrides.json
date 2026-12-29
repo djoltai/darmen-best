@@ -11,7 +11,7 @@
   "way/230403258": { "name": "Transport Tower", "height": 155, "landmark": true, "source": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Kazakhstan" },
   "relation/8205729": { "name": "Talan Towers, офисная башня", "height": 145.6, "landmark": true, "source": "https://en.wikipedia.org/wiki/Talan_Towers" },
   "relation/8205730": { "name": "Talan Towers, Ritz-Carlton", "height": 119.8, "landmark": true, "source": "https://en.wikipedia.org/wiki/Talan_Towers" },
-  "relation/16827715": { "name": "Мечеть Абу Насыра аль-Фараби", "landmark": true, "highlight": true, "source": "https://en.wikipedia.org/wiki/Nur-Astana_Mosque", "note": "Бывшая «Нур-Астана». Высота зала — по этажности OSM." },
+  "relation/16827715": { "name": "Мечеть Абу Насыра аль-Фараби", "landmark": true, "highlight": "light", "source": "https://en.wikipedia.org/wiki/Nur-Astana_Mosque", "note": "Контур — галерея двора вокруг зала, 8 м — оценка. Зал, купол и минареты заданы формой в landmarks.mjs.", "height": 8},
   "way/501402332": { "name": "Мечеть аль-Фараби, купол", "height": 40, "landmark": true, "highlight": true, "source": "https://en.wikipedia.org/wiki/Nur-Astana_Mosque" },
   "way/502370335": { "name": "Мечеть аль-Фараби, минарет", "height": 63, "landmark": true, "highlight": true, "source": "https://en.wikipedia.org/wiki/Nur-Astana_Mosque" },
   "way/502370336": { "name": "Мечеть аль-Фараби, минарет", "height": 63, "landmark": true, "highlight": true, "source": "https://en.wikipedia.org/wiki/Nur-Astana_Mosque" },

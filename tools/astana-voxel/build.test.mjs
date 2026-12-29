@@ -201,3 +201,24 @@ test('форма ориентира заменяет призму и держи�
   assert.ok(spans.every((s) => s[4] === MAT.landmark || s[4] === MAT.landmarkLight));
   assert.ok(spans.some((s) => s[4] === MAT.landmarkLight));
 });
+
+test('каждая форма держит заявленную высоту и не слипается по вертикали', () => {
+  for (const lm of LANDMARKS) {
+    const spans = voxelize({ ...lm, solid: lm.make(() => [0, 0]) }, 60, 60, 2, 120, 120);
+    const top = Math.max(...spans.map((s) => s[3]));
+    assert.ok(Math.abs(top * 2 - lm.height) <= 2, `${lm.id}: ${top * 2} м вместо ${lm.height}`);
+    const last = new Map();
+    for (const [i, j, z0, z1, m] of spans) {
+      const prev = last.get(`${i},${j}`);
+      assert.ok(!prev || z0 > prev[0] || (z0 === prev[0] && m !== prev[1]), lm.id);
+      last.set(`${i},${j}`, [z1, m]);
+    }
+  }
+});
+
+test('светлое выделение в сетке — отдельный материал', () => {
+  const { materials, cols } = build(
+    [way(1, { building: 'yes' }, [20, 20, 20])], {}, { 'way/1': { highlight: 'light' } }, cfg,
+  );
+  assert.equal(materials[15 * cols + 15], MAT.landmarkLight);
+});

@@ -68,11 +68,66 @@ const baiterek = {
   replaces: ['way/230401644', 'way/230401645'],
   radius: 13,
   height: 105,
-  solid: union(
+  make: () => union(
     sphere(0, 0, 94, 11),
     tint(revolve(0, 45, (z) => lerp(8.5, 4.5, z / 45)), LIGHT),
     tint(branches, LIGHT),
   ),
 };
 
-export const LANDMARKS = [baiterek];
+const shift = (solid, [dx, dy]) => (x, y, z) => solid(x - dx, y - dy, z);
+
+// Хан Шатыр. Высота 150 м и эллипс основания 200 × 195 м — Foster + Partners;
+// в сетке контур OSM занимает 198 × 170 м, полуоси взяты по нему. Вершина
+// шатра смещена туда, где в OSM стоит мачта. Высота основания, отметка, где
+// ткань сходится к мачте, и провис ткани — оценка по фотографиям.
+const TENT = { a: 99, b: 85, base: 10, top: 100, height: 150 };
+const khanShatyr = {
+  id: 'khan-shatyr',
+  replaces: ['way/460703779', 'way/108292453', 'way/460703777', 'way/460703778',
+    'way/507953465', 'way/507953468', 'way/507953472'],
+  radius: 100,
+  height: TENT.height,
+  make: (where) => {
+    const [ax, ay] = where('way/460703778');
+    const tent = (x, y, z) => {
+      if (z < TENT.base || z >= TENT.top) return false;
+      const s = (z - TENT.base) / (TENT.top - TENT.base);
+      // Ткань провисает: сечение сжимается быстрее, чем у прямого конуса.
+      const k = 0.96 * (1 - s) ** 1.5;
+      return ((x - s * ax) / (TENT.a * k)) ** 2 + ((y - s * ay) / (TENT.b * k)) ** 2 < 1;
+    };
+    const podium = (x, y, z) => z < TENT.base && (x / TENT.a) ** 2 + (y / TENT.b) ** 2 < 1;
+    return union(
+      shift(cylinder(TENT.top - 6, TENT.height, 2.2), [ax, ay]),
+      tint(tent, LIGHT),
+      tint(podium, LIGHT),
+    );
+  },
+};
+
+// Мечеть аль-Фараби (бывшая «Нур-Астана»). Купол 40 м и минареты 63 м —
+// Википедия, Nur-Astana Mosque. Купол и минареты стоят там, где они в OSM,
+// диаметр купола 19 м — по его контуру. Высота зала 21 м — 7 этажей из OSM. Барабан, балконы и шатры минаретов — оценка.
+const MINARETS = ['way/502370335', 'way/502370336', 'way/502370337', 'way/502370338'];
+const minaret = union(
+  // Тоньше 1,5 м нельзя: шпиль может не попасть ни в один центр вокселя.
+  cylinder(54, 63, 1.6),
+  tint(cylinder(40, 43, 3.6), LIGHT),
+  tint(revolve(0, 54, (z) => lerp(2.8, 2.1, z / 54)), LIGHT),
+);
+// Зал под куполом — квадрат, повёрнутый к сетке на 45°, с минаретами по углам;
+// размер снят с контура OSM. Остальной контур (галерея двора) остаётся в сетке.
+const hall = (x, y, z) => z < 21 && Math.abs(x) + Math.abs(y) < 27;
+const mosque = {
+  id: 'al-farabi-mosque',
+  replaces: ['way/501402332', ...MINARETS],
+  radius: 40,
+  height: 63,
+  make: (where) => union(
+    shift(union(sphere(0, 0, 30, 10), tint(cylinder(0, 27, 9.5), LIGHT), tint(hall, LIGHT)), where('way/501402332')),
+    ...MINARETS.map((id) => shift(minaret, where(id))),
+  ),
+};
+
+export const LANDMARKS = [baiterek, khanShatyr, mosque];

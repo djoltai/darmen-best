@@ -1,15 +1,15 @@
 {
   "rules": {
-    "osm-levels": 396,
+    "osm-levels": 392,
     "gba-check": 18,
     "default": 39,
-    "override": 42,
-    "osm-height": 39,
+    "override": 38,
+    "osm-height": 37,
     "gba": 218,
     "lrt-station": 2,
-    "parent": 8,
+    "parent": 7,
     "monument": 9,
-    "shape": 1
+    "shape": 3
   },
   "check": [
     {
@@ -151,16 +151,16 @@
       "height": 60
     }
   ],
-  "skippedOutlines": 25,
-  "buildings": 772,
+  "skippedOutlines": 24,
+  "buildings": 763,
   "cells": {
-    "ground": 690512,
+    "ground": 693764,
     "road": 248566,
     "water": 89596,
     "green": 324791,
     "building": 217381,
-    "landmark": 11615,
-    "pavement": 117539,
-    "landmarkLight": 0
+    "landmark": 7627,
+    "pavement": 117549,
+    "landmarkLight": 726
   }
 }

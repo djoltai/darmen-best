@@ -238,7 +238,7 @@ export function build(elements, gba, overrides, cfg, landmarks = []) {
     for (const c of cells) {
       if (h < heights[c]) continue;
       heights[c] = h;
-      materials[c] = landmark ? MAT.landmark : MAT.building;
+      materials[c] = landmark === 'light' ? MAT.landmarkLight : landmark ? MAT.landmark : MAT.building;
     }
   };
 
@@ -253,7 +253,7 @@ export function build(elements, gba, overrides, cfg, landmarks = []) {
       report.skippedOutlines++;
       // Высоту и статус скрытого контура запоминаем: их наследуют части.
       const hidden = overrides[`${el.type}/${el.id}`];
-      if (hidden?.highlight) for (const c of cells) parentLandmark[c] = 1;
+      if (hidden?.highlight) for (const c of cells) parentLandmark[c] = hidden.highlight === 'light' ? 2 : 1;
       const own = pickHeight({ override: hidden, tags: tagsOf(el), gba: gba[`osm${el.id}KAZ`]?.height });
       if (own.rule !== 'default') for (const c of cells) parentHeight[c] = Math.max(parentHeight[c], own.height);
       continue;
@@ -265,7 +265,7 @@ export function build(elements, gba, overrides, cfg, landmarks = []) {
     const id = `${el.type}/${el.id}`;
     const own = pickHeight({ override: overrides[id], tags: tagsOf(el) });
     const inherited = cells.reduce((m, c) => Math.max(m, parentHeight[c]), 0);
-    const landmark = overrides[id]?.highlight || cells.some((c) => parentLandmark[c]);
+    const landmark = overrides[id]?.highlight || (cells.some((c) => parentLandmark[c] === 2) ? 'light' : cells.some((c) => parentLandmark[c]));
     if (own.rule === 'default' && inherited && cells.length) {
       paint(el, cells, { height: inherited, rule: 'parent' }, landmark);
     } else draw(el, cells, false, landmark);
@@ -284,13 +284,21 @@ export function build(elements, gba, overrides, cfg, landmarks = []) {
 
   const spans = [];
   for (const [lm, els] of shapedEls) {
-    const cells = els.flatMap(cellsOf);
-    if (!cells.length) continue;
-    const is = cells.map((c) => c % cols);
-    const js = cells.map((c) => Math.floor(c / cols));
-    const ci = (Math.min(...is) + Math.max(...is) + 1) / 2;
-    const cj = (Math.min(...js) + Math.max(...js) + 1) / 2;
-    spans.push(...voxelize(lm, ci, cj, cfg.VOXEL_M, cols, rows));
+    // Центр контура в клетках: общий — начало координат формы, по частям —
+    // где в ней стоят мачта, купол, минареты.
+    const centre = (list) => {
+      const pts = list.flatMap((el) => ringsOf(el, project).flat());
+      const mid = (k) => (Math.min(...pts.map((p) => p[k])) + Math.max(...pts.map((p) => p[k]))) / 2;
+      return [mid(0), mid(1)];
+    };
+    const [ci, cj] = centre(els);
+    if (ci < 0 || cj < 0 || ci >= cols || cj >= rows) continue;
+    const where = (id) => {
+      const el = els.find((e) => `${e.type}/${e.id}` === id);
+      const [i, j] = el ? centre([el]) : [ci, cj];
+      return [(i - ci) * cfg.VOXEL_M, (j - cj) * cfg.VOXEL_M];
+    };
+    spans.push(...voxelize({ ...lm, solid: lm.make(where) }, ci, cj, cfg.VOXEL_M, cols, rows));
     report.rules.shape = (report.rules.shape ?? 0) + 1;
     report.buildings++;
   }
